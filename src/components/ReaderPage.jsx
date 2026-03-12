@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { useApp } from '../context/AppContext'
 import Header from './Header'
 import Sidebar from './Sidebar'
@@ -116,6 +116,15 @@ export default function ReaderPage({ db, onAdminClick }) {
 
   const bookmarkCount = bookmarks.size
 
+  const readingTime = useMemo(() => {
+    if (!notes.length) return 0
+    const text = notes
+      .map(n => (n.title || '') + ' ' + (n.content || '').replace(/<[^>]+>/g, ''))
+      .join(' ')
+    const words = text.trim().split(/\s+/).filter(Boolean).length
+    return Math.max(1, Math.ceil(words / 200))
+  }, [notes])
+
   return (
     <div className="reader-root">
       {showSearch && (
@@ -185,6 +194,13 @@ export default function ReaderPage({ db, onAdminClick }) {
               <div className="topic-meta">
                 <span className="topic-badge" style={{ background: branch?.color }}>{branch?.icon} {branch?.name}</span>
                 <span className="topic-notecount">{notes.length} notes</span>
+                <span className="topic-readtime">
+                  <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  {readingTime} min read
+                </span>
                 {completedTopics.has(topic?.id) && (
                   <span className="topic-completed-badge">✓ Completed</span>
                 )}
