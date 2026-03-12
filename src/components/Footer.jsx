@@ -31,13 +31,13 @@ export default function Footer({ branchColor }) {
         <div className="newsletter-section">
           <div className="nl-left">
             <div className="nl-badge" style={{ background: branchColor }}>📬 Newsletter</div>
-            <h3 className="nl-title">Naye notes ka notification pao</h3>
+            <h3 className="nl-title">Get notified when new notes drop</h3>
             <p className="nl-sub">
-              Jab bhi naya topic ya chapter add hoga — seedha inbox mein aayega.
-              No spam, sirf genuine updates.
+              Whenever a new topic or chapter is added — it lands straight in your inbox.
+              No spam, only genuine updates.
             </p>
             <div className="nl-features">
-              <span>✅ New topics alert</span>
+              <span>✅ New topic alerts</span>
               <span>✅ GATE tips</span>
               <span>✅ Free, always</span>
             </div>
@@ -47,12 +47,12 @@ export default function Footer({ branchColor }) {
             {status === 'success' ? (
               <div className="nl-success">
                 <div className="nl-success-icon">🎉</div>
-                <div className="nl-success-title">Subscribe ho gaye!</div>
+                <div className="nl-success-title">You're subscribed!</div>
                 <div className="nl-success-sub">
-                  Naye notes aate hi tumhe email milega.
+                  You'll get an email as soon as new notes are published.
                 </div>
                 <button className="nl-reset" onClick={() => setStatus(null)}>
-                  Aur email add karo
+                  Add another email
                 </button>
               </div>
             ) : (
@@ -62,7 +62,7 @@ export default function Footer({ branchColor }) {
                   <input
                     type="email"
                     className={`nl-input ${status === 'error' ? 'nl-err' : ''}`}
-                    placeholder="tumhara@email.com"
+                    placeholder="your@email.com"
                     value={email}
                     onChange={e => { setEmail(e.target.value); setStatus(null) }}
                     onKeyDown={e => e.key === 'Enter' && handleSubscribe()}
@@ -78,10 +78,10 @@ export default function Footer({ branchColor }) {
                   </button>
                 </div>
                 {status === 'error' && (
-                  <div className="nl-err-msg">⚠️ Valid email daalo</div>
+                  <div className="nl-err-msg">⚠️ Please enter a valid email</div>
                 )}
                 <p className="nl-privacy">
-                  🔒 Email sirf updates ke liye — kabhi share nahi karenge
+                  🔒 Your email is only used for updates — never shared
                 </p>
               </div>
             )}

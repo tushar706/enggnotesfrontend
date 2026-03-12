@@ -7,6 +7,17 @@ export default function Header({ db, activeBranch, onBranchSelect, onAdminClick,
 
   return (
     <>
+      <div className="top-banner">
+        <span className="top-banner-text">
+          <span className="tb-pill">GATE</span>
+          <span className="tb-sep">|</span>
+          <span className="tb-pill">ESE</span>
+          <span className="tb-sep">|</span>
+          <span className="tb-pill">JE</span>
+          <span className="tb-tagline">Engineering Notes for every competitive exam</span>
+        </span>
+      </div>
+
       <div className="progress-bar">
         <div className="progress-fill" style={{ width: `${progress}%`, background: branch?.color || '#f59e0b' }} />
       </div>

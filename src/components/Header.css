@@ -1,11 +1,52 @@
+/* ── Top announcement banner ── */
+.top-banner {
+  background: linear-gradient(90deg, #1a1f2e 0%, #0d1117 50%, #1a1f2e 100%);
+  border-bottom: 1px solid #30363d;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+.top-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Nunito', sans-serif;
+}
+.tb-pill {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: #f59e0b;
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+.tb-sep {
+  color: #30363d;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tb-tagline {
+  font-size: 11px;
+  color: #6e7681;
+  font-weight: 600;
+  margin-left: 4px;
+}
+@media (max-width: 480px) { .tb-tagline { display: none; } }
+
 .progress-bar {
-  position: fixed; top: 0; left: 0; right: 0;
+  position: fixed; top: 30px; left: 0; right: 0;
   height: 3px; background: var(--progress-bg); z-index: 1000;
 }
 .progress-fill { height: 100%; transition: width 0.25s ease; border-radius: 0 2px 2px 0; }
 
 .site-header {
-  position: sticky; top: 3px; z-index: 200;
+  position: sticky; top: 33px; z-index: 200;
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
