@@ -3,6 +3,30 @@ import { ThemeProvider } from './context/ThemeContext'
 import ReaderPage from './components/ReaderPage'
 import AdminPanel from './components/AdminPanel'
 import { api } from './services/api'
+import { DATABASE } from './data/database'
+
+// Normalize local database.js format to API format
+function normalizeLocalData(data) {
+  return data.map(b => ({
+    id: b.branch_id,
+    name: b.branch,
+    icon: b.icon,
+    color: b.color,
+    chapters: (b.chapters || []).map(ch => ({
+      id: ch.chapter_id,
+      name: ch.chapter,
+      topics: (ch.topics || []).map(tp => ({
+        id: tp.topic_id,
+        name: tp.topic,
+        notes: (tp.notes || []).map(n => ({
+          ...n,
+          displayOrder: n.order,
+          images: n.images || [],
+        })),
+      })),
+    })),
+  }))
+}
 
 export default function App() {
   const [db,      setDb]      = useState([])
@@ -10,18 +34,15 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState(null)
 
-  // ── Load data from Spring Boot API ──────────────────
   const loadData = async () => {
     try {
       setLoading(true)
       setError(null)
       const res = await api.getBranches()
-      // API returns: { success: true, data: [...branches] }
-      // Each branch has chapters → topics → notes already
       setDb(res.data || [])
     } catch (err) {
-      console.error('API Error:', err)
-      setError('Server se data nahi aaya. Spring Boot chal raha hai?')
+      console.warn('API not available, using local data:', err.message)
+      setDb(normalizeLocalData(DATABASE))
     } finally {
       setLoading(false)
     }
@@ -29,7 +50,6 @@ export default function App() {
 
   useEffect(() => { loadData() }, [])
 
-  // ── Loading screen ───────────────────────────────────
   if (loading) return (
     <div style={{
       height: '100vh', display: 'flex', flexDirection: 'column',
@@ -47,7 +67,6 @@ export default function App() {
     </div>
   )
 
-  // ── Error screen ─────────────────────────────────────
   if (error) return (
     <div style={{
       height: '100vh', display: 'flex', flexDirection: 'column',
@@ -62,7 +81,7 @@ export default function App() {
         borderRadius: 8, padding: '10px 24px', cursor: 'pointer',
         fontFamily: 'Nunito, sans-serif', fontWeight: 700, fontSize: 14
       }}>
-        Retry karo
+        Retry
       </button>
     </div>
   )
