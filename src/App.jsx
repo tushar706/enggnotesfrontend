@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { ThemeProvider } from './context/ThemeContext'
+import { AppProvider } from './context/AppContext'
 import ReaderPage from './components/ReaderPage'
 import AdminPanel from './components/AdminPanel'
 import { api } from './services/api'
 import { DATABASE } from './data/database'
 
-// Normalize local database.js format to API format
 function normalizeLocalData(data) {
   return data.map(b => ({
     id: b.branch_id,
@@ -32,12 +32,10 @@ export default function App() {
   const [db,      setDb]      = useState([])
   const [view,    setView]    = useState('reader')
   const [loading, setLoading] = useState(true)
-  const [error,   setError]   = useState(null)
 
   const loadData = async () => {
     try {
       setLoading(true)
-      setError(null)
       const res = await api.getBranches()
       setDb(res.data || [])
     } catch (err) {
@@ -67,31 +65,14 @@ export default function App() {
     </div>
   )
 
-  if (error) return (
-    <div style={{
-      height: '100vh', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0d1117', color: '#e2e8f0', gap: 16,
-      fontFamily: 'Nunito, sans-serif', textAlign: 'center', padding: 24
-    }}>
-      <div style={{ fontSize: 40 }}>⚠️</div>
-      <div style={{ fontSize: 16 }}>{error}</div>
-      <button onClick={loadData} style={{
-        background: '#f59e0b', color: 'white', border: 'none',
-        borderRadius: 8, padding: '10px 24px', cursor: 'pointer',
-        fontFamily: 'Nunito, sans-serif', fontWeight: 700, fontSize: 14
-      }}>
-        Retry
-      </button>
-    </div>
-  )
-
   return (
     <ThemeProvider>
-      {view === 'reader'
-        ? <ReaderPage db={db} onAdminClick={() => setView('admin')} />
-        : <AdminPanel db={db} setDb={setDb} onBack={() => { setView('reader'); loadData() }} />
-      }
+      <AppProvider>
+        {view === 'reader'
+          ? <ReaderPage db={db} onAdminClick={() => setView('admin')} />
+          : <AdminPanel db={db} setDb={setDb} onBack={() => { setView('reader'); loadData() }} />
+        }
+      </AppProvider>
     </ThemeProvider>
   )
 }

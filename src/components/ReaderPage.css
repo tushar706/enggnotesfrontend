@@ -3,7 +3,10 @@
 
 .reader-main {
   flex: 1; overflow-y: auto;
-  height: calc(100vh - 57px); scroll-behavior: smooth;
+  height: calc(100vh - 84px); scroll-behavior: smooth;
+}
+@media (max-width: 900px) {
+  .reader-main { height: calc(100vh - 84px - 58px); }
 }
 
 /* Mobile bar */
@@ -15,19 +18,28 @@
 @media (max-width: 900px) { .mob-bar { display: flex; } }
 .mob-btn {
   display: flex; align-items: center; gap: 5px;
-  padding: 5px 11px; border-radius: 6px;
+  padding: 6px 12px; border-radius: 6px;
   border: 1px solid var(--border); background: var(--bg-hover);
   color: var(--text-secondary); font-family: 'Nunito', sans-serif;
   font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 .mob-current {
   font-size: 12px; font-weight: 600; color: var(--text-secondary);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
 }
+.mob-bm-btn {
+  flex-shrink: 0; padding: 6px 8px; background: none; border: none;
+  color: var(--text-muted); cursor: pointer; border-radius: 6px;
+  display: flex; align-items: center;
+  transition: all 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.mob-bm-btn.saved { color: #f59e0b; }
+.mob-bm-btn:hover { background: var(--bg-hover); }
 
 /* Content */
-.reader-content { max-width: 720px; margin: 0 auto; padding: 26px 28px 64px; }
-@media (max-width: 640px) { .reader-content { padding: 16px 14px 52px; } }
+.reader-content { max-width: 720px; margin: 0 auto; padding: 26px 28px 80px; }
+@media (max-width: 640px) { .reader-content { padding: 16px 14px 80px; } }
 
 /* Breadcrumb */
 .breadcrumb {
@@ -38,11 +50,33 @@
 
 /* Topic header */
 .topic-head { margin-bottom: 22px; }
-.topic-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.topic-meta {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 8px; flex-wrap: wrap;
+}
 .topic-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; color: white; }
 .topic-notecount { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 .topic-title { font-family: 'Kalam', cursive; font-size: 30px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
 @media (max-width: 640px) { .topic-title { font-size: 23px; } }
+
+/* Completed badge */
+.topic-completed-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 11px; font-weight: 800; color: #16a34a;
+  background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.25);
+}
+
+/* Bookmark button in topic meta */
+.bm-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--bg-hover);
+  color: var(--text-muted); font-family: 'Nunito', sans-serif;
+  font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+}
+.bm-btn:hover { border-color: #f59e0b; color: #f59e0b; background: rgba(245,158,11,0.08); }
+.bm-btn.saved { color: #f59e0b; border-color: #f59e0b; background: rgba(245,158,11,0.1); }
 
 /* Note card */
 .notes-wrap { margin-bottom: 28px; }
@@ -87,12 +121,16 @@
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   padding-top: 22px; border-top: 1px solid var(--border-light);
 }
+@media (max-width: 480px) {
+  .topic-nav { grid-template-columns: 1fr; }
+}
 .tnav {
   display: flex; align-items: center; gap: 10px;
   padding: 13px 15px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--bg-card);
   cursor: pointer; font-family: 'Nunito', sans-serif;
   color: var(--text-secondary); transition: all 0.18s; text-align: left;
+  -webkit-tap-highlight-color: transparent;
 }
 .tnav:hover { background: var(--bg-hover); border-color: var(--text-muted); color: var(--text-primary); }
 .tnav.next { justify-content: flex-end; text-align: right; }
@@ -102,29 +140,29 @@
 
 /* ── NOTE IMAGES ── */
 .note-images {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 18px; padding-top: 16px;
   border-top: 1px dashed var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: flex; flex-direction: column; gap: 16px;
 }
 .note-figure { margin: 0; }
 .note-img {
-  width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-hover);
-  display: block;
+  width: 100%; max-height: 420px;
+  object-fit: contain; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-hover); display: block;
 }
 .note-figcaption {
-  margin-top: 7px;
-  font-family: 'Nunito', sans-serif;
-  font-size: 12px;
-  color: var(--text-muted);
-  text-align: center;
-  font-style: italic;
+  margin-top: 7px; font-family: 'Nunito', sans-serif;
+  font-size: 12px; color: var(--text-muted); text-align: center; font-style: italic;
 }
 .fig-label { font-weight: 800; font-style: normal; color: var(--text-secondary); }
+
+/* ── Mobile improvements ── */
+@media (max-width: 640px) {
+  .nc-body { padding: 12px 14px 14px; }
+  .nc-head { padding: 11px 14px 9px; gap: 9px; }
+  .nc-title { font-size: 16px; }
+  .note-card { border-radius: 8px; margin-bottom: 14px; }
+  .topic-nav { gap: 8px; margin-bottom: 16px; }
+  .tnav { padding: 10px 12px; }
+  .tnav-name { font-size: 12px; }
+}

@@ -1,0 +1,47 @@
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 58px; z-index: 500;
+    background: var(--bg-sidebar);
+    border-top: 1px solid var(--border);
+    align-items: stretch;
+    justify-content: space-around;
+    padding: 0 4px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+  }
+}
+
+.mnav-btn {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted);
+  font-family: 'Nunito', sans-serif;
+  font-size: 10px; font-weight: 700;
+  transition: color 0.15s;
+  border-top: 2px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.mnav-btn:hover, .mnav-btn.active { color: var(--text-primary); }
+.mnav-btn.active { border-top-color: #f59e0b; color: #f59e0b; }
+
+.mnav-icon-wrap {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.mnav-badge {
+  position: absolute; top: -5px; right: -8px;
+  background: #f59e0b; color: white;
+  font-size: 9px; font-weight: 900;
+  border-radius: 10px; padding: 0 4px;
+  min-width: 16px; text-align: center;
+  line-height: 16px; height: 16px;
+  border: 1.5px solid var(--bg-sidebar);
+}

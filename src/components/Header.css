@@ -39,14 +39,16 @@
 }
 @media (max-width: 480px) { .tb-tagline { display: none; } }
 
+/* ── Progress bar ── */
 .progress-bar {
   position: fixed; top: 30px; left: 0; right: 0;
   height: 3px; background: var(--progress-bg); z-index: 1000;
 }
 .progress-fill { height: 100%; transition: width 0.25s ease; border-radius: 0 2px 2px 0; }
 
+/* ── Main header ── */
 .site-header {
-  position: sticky; top: 33px; z-index: 200;
+  position: sticky; top: 30px; z-index: 200;
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -83,6 +85,19 @@
 
 .header-right { display: flex; align-items: center; gap: 7px; margin-left: auto; flex-shrink: 0; }
 
+/* ── Streak badge ── */
+.streak-badge {
+  display: flex; align-items: center; gap: 3px;
+  padding: 3px 9px; border-radius: 20px;
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.3);
+  font-size: 12px; font-weight: 800; color: #f59e0b;
+  white-space: nowrap; cursor: default;
+  user-select: none;
+}
+.streak-badge span { font-size: 12px; }
+
+/* ── Progress pill ── */
 .progress-pill {
   display: flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 20px;
@@ -90,6 +105,7 @@
   font-size: 12px; font-weight: 700; color: var(--text-secondary);
 }
 
+/* ── Icon buttons ── */
 .icon-btn {
   width: 34px; height: 34px; border-radius: 8px;
   border: 1px solid var(--border); background: var(--bg-hover);
@@ -113,4 +129,9 @@
   .progress-pill span:last-child { display: none; }
   .admin-btn span { display: none; }
   .logo { font-size: 20px; }
+  .streak-badge { padding: 3px 7px; font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .streak-badge { display: none; }
+  .progress-pill { display: none; }
 }
