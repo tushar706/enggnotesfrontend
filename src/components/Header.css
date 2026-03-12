@@ -1,0 +1,75 @@
+.progress-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--progress-bg); z-index: 1000;
+}
+.progress-fill { height: 100%; transition: width 0.25s ease; border-radius: 0 2px 2px 0; }
+
+.site-header {
+  position: sticky; top: 3px; z-index: 200;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: 54px;
+  transition: background 0.25s;
+}
+.header-inner {
+  max-width: 1440px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; padding: 0 18px; gap: 6px;
+}
+
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  color: var(--text-secondary); padding: 6px; border-radius: 6px;
+  flex-shrink: 0;
+}
+@media (max-width: 900px) { .hamburger { display: flex; align-items: center; justify-content: center; } }
+
+.logo {
+  font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0; margin-right: 4px; color: var(--text-primary);
+}
+
+.branch-nav { display: flex; gap: 2px; flex: 1; }
+.branch-tab {
+  display: flex; align-items: center; gap: 6px; padding: 6px 13px;
+  border-radius: 7px; border: none; border-bottom: 2px solid transparent;
+  background: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); transition: all 0.18s; white-space: nowrap;
+}
+.branch-tab:hover { background: var(--bg-hover); color: var(--text-primary); }
+.branch-tab.active { background: var(--bg-active); }
+
+.header-right { display: flex; align-items: center; gap: 7px; margin-left: auto; flex-shrink: 0; }
+
+.progress-pill {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 20px;
+  background: var(--bg-hover); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 700; color: var(--text-secondary);
+}
+
+.icon-btn {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-hover);
+  color: var(--text-secondary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+}
+.icon-btn:hover { background: var(--bg-active); color: var(--text-primary); }
+
+.admin-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-hover);
+  color: var(--text-secondary); font-family: 'Nunito', sans-serif;
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.18s;
+}
+.admin-btn:hover { background: var(--bg-active); color: var(--text-primary); }
+
+@media (max-width: 640px) {
+  .branch-label { display: none; }
+  .progress-pill span:last-child { display: none; }
+  .admin-btn span { display: none; }
+  .logo { font-size: 20px; }
+}
